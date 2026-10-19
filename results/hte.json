@@ -1,0 +1,88 @@
+{
+  "criteo": {
+    "models": {
+      "t_learner": {
+        "qini": 106.5675966564671,
+        "top20": {
+          "frac": 0.2,
+          "incremental_top": 452.3903281519863,
+          "incremental_all": 767.0277078085642,
+          "share_of_incremental": 0.589796592152437,
+          "random_share": 0.2
+        },
+        "mean_pred_uplift": 0.008914978074516862
+      },
+      "x_learner": {
+        "qini": 241.61743583600207,
+        "top20": {
+          "frac": 0.2,
+          "incremental_top": 546.4706394084385,
+          "incremental_all": 767.0277078085642,
+          "share_of_incremental": 0.7124522802047555,
+          "random_share": 0.2
+        },
+        "mean_pred_uplift": 0.008568422315924867
+      },
+      "causal_forest": {
+        "qini": 254.64980913017652,
+        "top20": {
+          "frac": 0.2,
+          "incremental_top": 569.2188183807439,
+          "incremental_all": 767.0277078085642,
+          "share_of_incremental": 0.7421098515554673,
+          "random_share": 0.2
+        },
+        "mean_pred_uplift": 0.0079656679125996
+      }
+    },
+    "best_model": "causal_forest",
+    "top20_best_share": 0.7421098515554673,
+    "n_train": 250000,
+    "n_test": 80000,
+    "p_treat": 0.851132,
+    "dataset": "criteo_visit"
+  },
+  "hillstrom": {
+    "models": {
+      "t_learner": {
+        "qini": 2.4594248484589394,
+        "top20": {
+          "frac": 0.2,
+          "incremental_top": 121.00387897595036,
+          "incremental_all": 476.0,
+          "share_of_incremental": 0.2542098297814083,
+          "random_share": 0.2
+        },
+        "mean_pred_uplift": 0.0758941665455718
+      },
+      "x_learner": {
+        "qini": -1.2600113891740068,
+        "top20": {
+          "frac": 0.2,
+          "incremental_top": 84.98829039812645,
+          "incremental_all": 476.0,
+          "share_of_incremental": 0.17854682856749254,
+          "random_share": 0.2
+        },
+        "mean_pred_uplift": 0.07603505653547053
+      },
+      "causal_forest": {
+        "qini": 4.6582852496214375,
+        "top20": {
+          "frac": 0.2,
+          "incremental_top": 100.43448275862067,
+          "incremental_all": 476.0,
+          "share_of_incremental": 0.21099681251811067,
+          "random_share": 0.2
+        },
+        "mean_pred_uplift": 0.07660574660663126
+      }
+    },
+    "best_model": "causal_forest",
+    "top20_best_share": 0.21099681251811067,
+    "n_train": 29829,
+    "n_test": 12784,
+    "p_treat": 0.5000167622112709,
+    "dataset": "hillstrom_mens_vs_control_visit"
+  }
+}

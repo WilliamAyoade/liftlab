@@ -1,0 +1,13 @@
+{
+  "n_sims": 400,
+  "n_looks": 14,
+  "n_users": 120000,
+  "alpha": 0.05,
+  "tau": 0.005,
+  "fpr_peeking": 0.17,
+  "fpr_always_valid": 0.015,
+  "mean_look_peeking": 4.794117647058823,
+  "mean_look_valid": 8.5,
+  "rejections_peeking": 68,
+  "rejections_always_valid": 6
+}

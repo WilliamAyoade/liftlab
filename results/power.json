@@ -1,0 +1,30 @@
+{
+  "p_control_visit": 0.039132742775621246,
+  "planned_50k": {
+    "n_per_arm": 50000,
+    "p_control": 0.039132742775621246,
+    "alpha": 0.05,
+    "power": 0.8,
+    "mde_abs": 0.0035086879304469755,
+    "mde_pp": 0.35086879304469754,
+    "mde_rel": 0.089661180933957
+  },
+  "actual_experiment_mde": {
+    "n_per_arm": 2096937,
+    "p_control": 0.039132742775621246,
+    "alpha": 0.05,
+    "power": 0.8,
+    "mde_abs": 0.0005322788764427455,
+    "mde_pp": 0.05322788764427455,
+    "mde_rel": 0.013601880131293593
+  },
+  "simulation": {
+    "empirical_power": 0.904,
+    "mean_estimate": 0.003593679999999998,
+    "n_sims": 250,
+    "n_per_arm": 50000,
+    "injected_delta": 0.0035086879304469755,
+    "p_control": 0.039132742775621246
+  },
+  "analytic_power_at_mde": 0.8000009605622266
+}
