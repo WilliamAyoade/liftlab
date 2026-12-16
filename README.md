@@ -1,13 +1,13 @@
 # liftlab
 
-An A/B testing toolkit, tested on Criteo's real randomized ad trial of 14 million users.
+A/B testing toolkit, tested on Criteo's randomized ad trial (14 million users).
 
 **Python · DuckDB SQL · SciPy · scikit-learn**
 
-- **+27% visits from ads,** measured with tight confidence intervals
-- **Peeking daily raised false positives from 5% to 17%;** an always-valid test cut them to 1.5%
-- **Top 20% by predicted uplift drove 74% of extra visits** (vs 20% for random targeting)
-- **28% less noise** using data from before the experiment (CUPED), with a caveat below
+- **Ads raised visits 27%** (95% CI 26%–28%) vs the control group
+- **Daily checking raised false positives from 5% to 17%;** an always-valid test reduced them to 1.5%
+- **The 20% of users with the highest predicted response produced 74% of extra visits** (random targeting: 20%)
+- **CUPED reduced variance 28%** using pre-experiment data; see the caveat below
 
 ![False positives from peeking, and targeting by predicted uplift](results/summary.png)
 
@@ -17,33 +17,33 @@ An A/B testing toolkit, tested on Criteo's real randomized ad trial of 14 millio
 make test       # 8 unit tests, no data needed
 ```
 
-Full pipeline: `make data`, `make analyze`, `make results`, `make figure` (both charts). Data is public, downloaded by script, and not stored here.
+Full pipeline: `make data`, `make analyze`, `make results`, `make figure`. Public data, downloaded by script, not stored in the repo.
 
 ---
 
-## The case
+## Analysis
 
-**Question:** Criteo showed ads to 85% of 13,979,592 users and held back 15%. Did the ads work, how sure are we, and who should see them?
+**Question:** Criteo showed ads to 85% of 13,979,592 users and withheld them from 15%. Did the ads work, with what certainty, and who should receive them?
 
 | Step | Finding |
 |---|---|
-| 1. Check the experiment | Treated share 85.00% vs 85% planned (sample-ratio test p = 0.999). Randomization worked |
-| 2. Measure the effect | Visits 3.82% → 4.85% (+1.03 pp, 95% CI 1.01 to 1.06). Conversions 0.194% → 0.309% |
-| 3. Reduce noise | CUPED cut variance 28%, like getting 28% more users for free |
-| 4. Test peeking | 400 fake experiments with no real effect, checked daily for 14 days: 17% "won" at p < 0.05. An always-valid test (mSPRT): 1.5% |
-| 5. Find who responds | Top 20% by predicted uplift: 59% of extra visits (T-learner), 71% (X-learner), 74% (causal forest) |
-| 6. Plan the next test | Smallest detectable effect with 50k users per arm: 0.35 pp. Simulation found it 90% of the time vs 80% planned, so the calculator is conservative |
+| 1. Check randomization | Treated share 85.00% vs 85% planned (sample-ratio test p = 0.999) |
+| 2. Measure the effect | Visits 3.82% → 4.85% (+1.03 percentage points, pp; 95% CI 1.01–1.06). Conversions 0.194% → 0.309% |
+| 3. Reduce variance | CUPED reduced variance 28%: the same precision with 28% fewer users |
+| 4. Test peeking (early checking) | 400 simulated experiments with no effect, checked daily for 14 days: 17% significant at p < 0.05. Always-valid test (mSPRT): 1.5% |
+| 5. Find responders | Top 20% by predicted uplift: 59% of extra visits (T-learner), 71% (X-learner), 74% (causal forest) |
+| 6. Plan the next test | Minimum detectable effect at 50k users per arm: 0.35 pp. Simulation detected it 90% of the time vs 80% planned: the calculator is conservative |
 
-**Decision:** ship the ads. Use an always-valid test if people will check results early. Target with the causal forest. Don't trust CUPED's point estimate here (below).
+**Decision:** ship the ads. Use an always-valid test if results will be checked early. Target with the causal forest. Do not use CUPED's point estimate (see Limitations).
 
 ## Limitations
 
 ![Plain vs CUPED estimates with 95% intervals](results/effects.png)
 
-- **CUPED moved the estimate, which it shouldn't.** It changed the visit effect from 1.03 to 0.70 pp, far outside the confidence interval. The pre-experiment features are slightly unbalanced between arms (largest standardized difference 0.049), so they may not be independent of treatment. The plain difference in means is the headline.
-- **Uplift targeting failed on the smaller Hillstrom email test:** the top 20% captured 21% of extra visits, no better than random.
-- **Samples for heavy steps:** the effect and CUPED use all 13.9M users. Peeking simulations use 120,000 and uplift models 330,000.
-- **Criteo's 12 anonymized features** stand in for pre-experiment data, since it has no calendar pre-period.
+- **CUPED shifted the estimate, which it should not do.** The visit effect moved from 1.03 to 0.70 pp, outside the confidence interval. Pre-experiment features are slightly imbalanced between arms (largest standardized difference 0.049), so they may not be independent of treatment. The headline uses the unadjusted difference in means.
+- **Uplift targeting failed on the Hillstrom email test:** the top 20% produced 21% of extra visits, equal to random.
+- **Subsamples:** effect and CUPED use all 13.9M users; peeking simulations 120,000; uplift models 330,000.
+- **Criteo's 12 anonymized features** substitute for pre-experiment data; the dataset has no pre-period.
 
 ## Methods
 
@@ -51,12 +51,12 @@ Full pipeline: `make data`, `make analyze`, `make results`, `make figure` (both 
 |---|---|
 | Guardrails (SQL) | Sample-ratio mismatch (chi-square), covariate balance |
 | Effects | Difference in means; delta method for ratios, cross-checked by bootstrap (within 2%) |
-| Noise reduction | CUPED (Deng et al. 2013), CUPAC |
+| Variance reduction | CUPED (Deng et al. 2013) and CUPAC, its machine-learning variant |
 | Peeking | mSPRT always-valid p-values (Johari et al. 2017) |
 | Uplift | T-learner, X-learner (Künzel et al. 2019), causal forest (Wager and Athey 2018) |
 | Power | Analytic minimum detectable effect, checked by simulation |
 
-Everything else: [RESULTS.md](RESULTS.md).
+Full results: [RESULTS.md](RESULTS.md).
 
 ## Data
 
